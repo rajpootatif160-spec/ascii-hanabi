@@ -1,0 +1,39 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+#stage { position: fixed; inset: 0; margin: auto; background: #000; overflow: hidden; touch-action: manipulation; }
+#scene { position: absolute; left: 0; top: 0; display: block; cursor: crosshair; }
+#editor {
+  position: absolute; background: #0b1420; border: 1px solid #1b2636; border-radius: 14px;
+  overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.6);
+}
+.titlebar {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  background: #070e19; border-bottom: 1px solid #131d2c; padding: 0 4.5%;
+}
+.dots { display: flex; gap: 0.55em; }
+.dots i { display: block; width: 0.82em; height: 0.82em; border-radius: 50%; }
+.dots .r { background: #ff5f57; } .dots .y { background: #febc2e; } .dots .g { background: #28c840; }
+.fname { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: .4em; color: #c9d1d9; }
+.fname svg { width: 1em; height: 1em; }
+.tools { display: flex; align-items: center; gap: .9em; color: #8b949e; }
+.tools svg { width: 1.25em; height: 1em; }
+.more { letter-spacing: .05em; font-size: 1.1em; line-height: 1; }
+.code { position: relative; overflow: hidden; color: #e6edf3; white-space: pre; }
+.code .ln { display: flex; height: var(--lh); line-height: var(--lh); }
+.code .no { flex: 0 0 auto; width: 2.2em; margin-right: 1.1em; text-align: right; color: #6e7681; }
+.code .tx { flex: 1 1 auto; }
+.k { color: #ff7b72; } .f { color: #ffa657; } .c { color: #d2a8ff; } .n { color: #f0c674; }
+.p { color: #c9d1d9; } .v { color: #e6edf3; }
+.caret { display: inline-block; width: .08em; min-width: 1.5px; height: 1.15em; vertical-align: -.2em; background: #e6edf3; margin-left: .02em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+#controls { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
+#controls button {
+  font: inherit; font-size: 12px; letter-spacing: .02em; color: rgba(255,255,255,.78);
+  background: rgba(12, 18, 32, .55); border: 1px solid rgba(255,255,255,.14); border-radius: 999px;
+  padding: 5px 12px; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+#controls button:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+#hint { display: none;  position: absolute; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.38); font-size: 11px; pointer-events: none; transition: opacity 1.2s; z-index: 4; white-space: nowrap; }
+#hint.hide { opacity: 0; }
